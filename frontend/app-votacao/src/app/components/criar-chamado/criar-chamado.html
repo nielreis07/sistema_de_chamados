@@ -1,0 +1,9 @@
+<form (ngSubmit)="postCriarChamado(titulo, descricao)">
+    <label for="titulo">Título</label>
+    <input id="titulo" type="text" [(ngModel)]="titulo" name="titulo" required />
+
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" [(ngModel)]="descricao" name="descricao" required></textarea>
+
+    <button type="submit">Criar Chamado</button>
+</form>

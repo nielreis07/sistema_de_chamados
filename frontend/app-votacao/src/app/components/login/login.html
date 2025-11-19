@@ -1,0 +1,91 @@
+<div class="login-wrapper">
+    <div class="login-box">
+        <div class="logo">Sistema de Votação</div>
+
+        <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+        <div *ngIf="!cadastrando">
+            <h2>Login</h2>
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <input type="email" placeholder="Email" formControlName="email"
+                        [class.invalid]="hasError(loginForm, 'email')" />
+                    <small *ngIf="hasError(loginForm, 'email')" class="error-text">
+                        {{ getErrorMessage(loginForm, 'email') }}
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" placeholder="Senha" formControlName="password"
+                        [class.invalid]="hasError(loginForm, 'password')" />
+                    <small *ngIf="hasError(loginForm, 'password')" class="error-text">
+                        {{ getErrorMessage(loginForm, 'password') }}
+                    </small>
+                    <div class="forgot-password">
+                        <a href="#">Esqueceu a senha?</a>
+                    </div>
+                </div>
+
+                <div class="remember-me">
+                    <label>
+                        <input type="checkbox" formControlName="remember" /> Lembrar-me
+                    </label>
+                </div>
+
+                <button type="submit" [disabled]="loading || loginForm.invalid">
+                    {{ loading ? 'Entrando...' : 'Entrar' }}
+                </button>
+            </form>
+
+            <button type="button" class="toggle-btn" (click)="toggleCadastro()">
+                Não tem conta? Cadastrar
+            </button>
+        </div>
+
+        <div *ngIf="cadastrando">
+            <h2>Cadastro</h2>
+            <form [formGroup]="cadastroForm" (ngSubmit)="onCadastrar()">
+                <div class="form-group">
+                    <input type="text" placeholder="Nome do Usuário" formControlName="name"
+                        [class.invalid]="hasError(cadastroForm, 'name')" />
+                    <small *ngIf="hasError(cadastroForm, 'name')" class="error-text">
+                        {{ getErrorMessage(cadastroForm, 'name') }}
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" placeholder="Email do Usuário" formControlName="email"
+                        [class.invalid]="hasError(cadastroForm, 'email')" />
+                    <small *ngIf="hasError(cadastroForm, 'email')" class="error-text">
+                        {{ getErrorMessage(cadastroForm, 'email') }}
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" placeholder="Senha (mínimo 6 caracteres)" formControlName="password"
+                        [class.invalid]="hasError(cadastroForm, 'password')" />
+                    <small *ngIf="hasError(cadastroForm, 'password')" class="error-text">
+                        {{ getErrorMessage(cadastroForm, 'password') }}
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" placeholder="Confirmar Senha" formControlName="password_confirmation"
+                        [class.invalid]="hasError(cadastroForm, 'password_confirmation')" />
+                    <small *ngIf="hasError(cadastroForm, 'password_confirmation')" class="error-text">
+                        {{ getErrorMessage(cadastroForm, 'password_confirmation') }}
+                    </small>
+                </div>
+
+                <button type="submit" [disabled]="loading || cadastroForm.invalid">
+                    {{ loading ? 'Cadastrando...' : 'Cadastrar' }}
+                </button>
+            </form>
+
+            <button type="button" class="toggle-btn" (click)="toggleCadastro()">
+                Já tem conta? Fazer Login
+            </button>
+        </div>
+    </div>
+</div>

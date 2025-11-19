@@ -1,0 +1,20 @@
+<div class="container">
+  <header class="navbar">
+    <h1 class="logo">Abertura de Chamados</h1>
+
+    <nav class="nav">
+
+      <button class="abrir-chamado-btn" (click)="onAbrirChamado()">Abrir chamado</button>
+      <button class="voltar-btn" (click)="onVoltarParaChamados()">Início</button>
+      <button class="logout-btn" (click)="onLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <section class="main-section">
+    <router-outlet></router-outlet>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Aberturade Chamados — Desenvolvido por Daniel Victor</p>
+  </footer>
+</div>

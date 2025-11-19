@@ -1,0 +1,13 @@
+votacao.local:80 {
+    root * /var/www/html/public
+    encode gzip
+
+    php_fastcgi app:9000
+    file_server
+
+    # Proxy reverso para Vite (HMR, CSS e JS)
+    @vite {
+        path_regexp ^/(@vite|resources|node_modules|src)
+    }
+    reverse_proxy @vite vite:5173
+}

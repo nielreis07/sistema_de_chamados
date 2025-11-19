@@ -1,0 +1,20 @@
+<div class="container">
+    <div *ngIf="carregando" class="loading">
+        Carregando...
+    </div>
+
+    <div *ngIf="erro" class="error">
+        {{ mensagemErro }}
+    </div>
+
+    <div *ngIf="!carregando && !erro && chamadoId" class="chamado-detalhes">
+        <h1 class="titulo">{{ tituloChamado }}</h1>
+
+        <div class="descricao">
+            <h2>Descrição</h2>
+            <p>{{ descricaoChamado }}</p>
+            <h2>Votação</h2>
+            <app-votos [chamadoId]="chamadoId"></app-votos>
+        </div>
+    </div>
+</div>

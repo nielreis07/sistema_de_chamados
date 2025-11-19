@@ -1,0 +1,136 @@
+.chamados-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #f7f9fc;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #1e3a5f;
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.chamados-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #dfe6ee;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+}
+
+.card-header {
+    padding: 1.25rem 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.card-title {
+    color: #1e3a5f;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+}
+
+.btn-excluir {
+    background: transparent;
+    border: 1px solid #e1e8ed;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #dc3545;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-excluir:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 0.75rem 1.5rem;
+}
+
+.card-descricao {
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0.5rem 0;
+}
+
+.card-footer {
+    padding: 1rem 1.5rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #edf1f5;
+    margin-top: auto;
+    background-color: #f9fafb;
+}
+
+.card-data {
+    color: #777;
+    font-size: 0.875rem;
+}
+
+.btn-ver-detalhes {
+    background: transparent;
+    border: 1px solid #e1e8ed;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-ver-detalhes:hover {
+    background: #007bff;
+    border-color: #007bff;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+    .chamados-list {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .chamados-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+
+}
